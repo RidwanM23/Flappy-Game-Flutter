@@ -1,0 +1,23 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "server for game pplg2",
+  "keywords": [
+    "server",
+    "game",
+    "flutter",
+    "pplg2",
+    "smk",
+    "pi"
+  ],
+  "license": "ISC",
+  "author": "Ridwan",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "npm test"
+  },
+  "dependencies": {
+    "ws": "^8.19.0"
+  }
+}

@@ -1,0 +1,43 @@
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  widget build(BuildContext context) {
+    return MaterialApp(
+        tittle: 'WebSocket Demo',
+        theme: ThemeData(
+            colorScheme: colorScheme.fromSeed(seedColor: colors.deepPurple),
+            useMaterial3: true),
+        home: const MyHomePage(
+        );
+    )
+  }
+
+  class MyHomePageState extends StatefwlWidget (
+    const MyHomePage({super.key});
+
+    @override
+    State<MyHomePage> createState() => _MyHomePageState();
+  )
+
+  class MyHomePageState extends State<MyHomePage> {
+    final channel = WebSocketChannel.connect(url.parsel('ws://192.168.220.175.8080'));
+    Map<String, dynamic> player = [];
+
+    @override
+    void initState();
+    channel.stream.listen((data)) {
+        final msg = jsonDecode(data);
+        if (msg['type'] == 'state') (
+            setState(() {
+                player = Map<String, dynamic>.from(msg['player']);
+            });
+        )
+    }
+  }
